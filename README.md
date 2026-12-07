@@ -16,11 +16,11 @@ Chạy trên máy (Python 3.10+):
     pip install numpy pandas scikit-learn scipy torch matplotlib pulearn shap
     python pu2026_final/chay_tat_ca.py --data du_lieu_diem_thi_2016-2025.zip --out ket_qua_chay
 
-Thêm `--huan-luyen-puicl` nếu muốn tự huấn luyện lại PUICL (cần GPU, ~3–4 giờ).
+Thêm `--huan-luyen-puicl` nếu muốn tự huấn luyện lại PUICL (cần GPU).
 Kết quả: `ket_qua_chay/` (Bước 1: buoc1_vu_that/, Bước 2: bench/ và cai_tien_v8/, Bước 3: mo_rong/gd1..gd5, SV-PU: mo_rong/svpu/diem_svpu.csv, bổ sung: mo_rong/bo_sung/).
 
 Lưu ý: chạy đủ cả 8 bước trên CPU mất khoảng 6–8 giờ (bước 7–8 nặng nhất); trên Kaggle nên dùng Save & Run All.
 
-## Đối chiếu với kết quả trong bài báo
-- `ket_qua_tham_chieu/`: điểm thô (raw scores) đã dùng để làm mọi bảng trong bài báo và tệp Excel.
-- `doi_chieu_ket_qua.py`: chạy `python doi_chieu_ket_qua.py ket_qua_chay` để so từng con số; notebook Kaggle tự chạy bước này và ghi `bao_cao_doi_chieu.txt`.
+## Dữ liệu trung học phổ thông
+link:https://sthuflitedu-my.sharepoint.com/:f:/r/personal/mit26102_ms_huflit_edu_vn/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmit26102%5Fms%5Fhuflit%5Fedu%5Fvn%2FDocuments%2FPU2026%5Fdu%5Flieu&share=cgrczRz1vPXXTIQ2E8wVK9SfEgUC6%5FvO8q3VZ3v%5Fk2YqHwN4UQ
+
