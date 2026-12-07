@@ -1,0 +1,145 @@
+model,don_vi,hang,bach_phan_vi
+IsolationForest (khong nhan),Hà Giang-dia_li,30,94.62962962962963
+IsolationForest (khong nhan),Hà Giang-gdcd,12,97.96296296296296
+IsolationForest (khong nhan),Hà Giang-hoa_hoc,6,99.07407407407408
+IsolationForest (khong nhan),Hà Giang-lich_su,99,81.85185185185185
+IsolationForest (khong nhan),Hà Giang-ngoai_ngu,4,99.44444444444444
+IsolationForest (khong nhan),Hà Giang-ngu_van,15,97.4074074074074
+IsolationForest (khong nhan),Hà Giang-sinh_hoc,43,92.22222222222223
+IsolationForest (khong nhan),Hà Giang-toan,1,100.0
+IsolationForest (khong nhan),Hà Giang-vat_li,5,99.25925925925925
+IsolationForest (khong nhan),Hòa Bình-dia_li,124,77.22222222222223
+IsolationForest (khong nhan),Hòa Bình-gdcd,86,84.25925925925925
+IsolationForest (khong nhan),Hòa Bình-hoa_hoc,18,96.85185185185186
+IsolationForest (khong nhan),Hòa Bình-lich_su,62,88.70370370370371
+IsolationForest (khong nhan),Hòa Bình-ngoai_ngu,10,98.33333333333333
+IsolationForest (khong nhan),Hòa Bình-ngu_van,189,65.18518518518519
+IsolationForest (khong nhan),Hòa Bình-sinh_hoc,61,88.88888888888889
+IsolationForest (khong nhan),Hòa Bình-toan,5,99.25925925925925
+IsolationForest (khong nhan),Hòa Bình-vat_li,7,98.88888888888889
+Elkan-Noto,Hà Giang-dia_li,1,100.0
+Elkan-Noto,Hà Giang-gdcd,1,100.0
+Elkan-Noto,Hà Giang-hoa_hoc,1,100.0
+Elkan-Noto,Hà Giang-lich_su,13,97.77777777777777
+Elkan-Noto,Hà Giang-ngoai_ngu,15,97.4074074074074
+Elkan-Noto,Hà Giang-ngu_van,1,100.0
+Elkan-Noto,Hà Giang-sinh_hoc,6,99.07407407407408
+Elkan-Noto,Hà Giang-toan,3,99.62962962962963
+Elkan-Noto,Hà Giang-vat_li,1,100.0
+Elkan-Noto,Hòa Bình-dia_li,3,99.62962962962963
+Elkan-Noto,Hòa Bình-gdcd,4,99.44444444444444
+Elkan-Noto,Hòa Bình-hoa_hoc,1,100.0
+Elkan-Noto,Hòa Bình-lich_su,8,98.70370370370371
+Elkan-Noto,Hòa Bình-ngoai_ngu,4,99.44444444444444
+Elkan-Noto,Hòa Bình-ngu_van,10,98.33333333333333
+Elkan-Noto,Hòa Bình-sinh_hoc,1,100.0
+Elkan-Noto,Hòa Bình-toan,2,99.81481481481481
+Elkan-Noto,Hòa Bình-vat_li,1,100.0
+PU-bagging,Hà Giang-dia_li,2,99.81481481481481
+PU-bagging,Hà Giang-gdcd,1,100.0
+PU-bagging,Hà Giang-hoa_hoc,1,100.0
+PU-bagging,Hà Giang-lich_su,9,98.51851851851852
+PU-bagging,Hà Giang-ngoai_ngu,1,100.0
+PU-bagging,Hà Giang-ngu_van,1,100.0
+PU-bagging,Hà Giang-sinh_hoc,3,99.62962962962963
+PU-bagging,Hà Giang-toan,1,100.0
+PU-bagging,Hà Giang-vat_li,1,100.0
+PU-bagging,Hòa Bình-dia_li,7,98.88888888888889
+PU-bagging,Hòa Bình-gdcd,10,98.33333333333333
+PU-bagging,Hòa Bình-hoa_hoc,1,100.0
+PU-bagging,Hòa Bình-lich_su,10,98.33333333333333
+PU-bagging,Hòa Bình-ngoai_ngu,4,99.44444444444444
+PU-bagging,Hòa Bình-ngu_van,15,97.4074074074074
+PU-bagging,Hòa Bình-sinh_hoc,3,99.62962962962963
+PU-bagging,Hòa Bình-toan,1,100.0
+PU-bagging,Hòa Bình-vat_li,1,100.0
+nnPU,Hà Giang-dia_li,2,99.81481481481481
+nnPU,Hà Giang-gdcd,1,100.0
+nnPU,Hà Giang-hoa_hoc,1,100.0
+nnPU,Hà Giang-lich_su,22,96.11111111111111
+nnPU,Hà Giang-ngoai_ngu,64,88.33333333333333
+nnPU,Hà Giang-ngu_van,1,100.0
+nnPU,Hà Giang-sinh_hoc,1,100.0
+nnPU,Hà Giang-toan,1,100.0
+nnPU,Hà Giang-vat_li,1,100.0
+nnPU,Hòa Bình-dia_li,5,99.25925925925925
+nnPU,Hòa Bình-gdcd,9,98.51851851851852
+nnPU,Hòa Bình-hoa_hoc,1,100.0
+nnPU,Hòa Bình-lich_su,4,99.44444444444444
+nnPU,Hòa Bình-ngoai_ngu,2,99.81481481481481
+nnPU,Hòa Bình-ngu_van,17,97.03703703703704
+nnPU,Hòa Bình-sinh_hoc,1,100.0
+nnPU,Hòa Bình-toan,1,100.0
+nnPU,Hòa Bình-vat_li,1,100.0
+ScalePU (bai goc),Hà Giang-dia_li,3,99.62962962962963
+ScalePU (bai goc),Hà Giang-gdcd,3,99.62962962962963
+ScalePU (bai goc),Hà Giang-hoa_hoc,1,100.0
+ScalePU (bai goc),Hà Giang-lich_su,25,95.55555555555556
+ScalePU (bai goc),Hà Giang-ngoai_ngu,329,39.25925925925926
+ScalePU (bai goc),Hà Giang-ngu_van,1,100.0
+ScalePU (bai goc),Hà Giang-sinh_hoc,4,99.44444444444444
+ScalePU (bai goc),Hà Giang-toan,12,97.96296296296296
+ScalePU (bai goc),Hà Giang-vat_li,6,99.07407407407408
+ScalePU (bai goc),Hòa Bình-dia_li,6,99.07407407407408
+ScalePU (bai goc),Hòa Bình-gdcd,8,98.70370370370371
+ScalePU (bai goc),Hòa Bình-hoa_hoc,1,100.0
+ScalePU (bai goc),Hòa Bình-lich_su,16,97.22222222222221
+ScalePU (bai goc),Hòa Bình-ngoai_ngu,12,97.96296296296296
+ScalePU (bai goc),Hòa Bình-ngu_van,12,97.96296296296296
+ScalePU (bai goc),Hòa Bình-sinh_hoc,3,99.62962962962963
+ScalePU (bai goc),Hòa Bình-toan,1,100.0
+ScalePU (bai goc),Hòa Bình-vat_li,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-dia_li,4,99.44444444444444
+V4 +huong nguyen mau (ban cuoi),Hà Giang-gdcd,2,99.81481481481481
+V4 +huong nguyen mau (ban cuoi),Hà Giang-hoa_hoc,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-lich_su,13,97.77777777777777
+V4 +huong nguyen mau (ban cuoi),Hà Giang-ngoai_ngu,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-ngu_van,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-sinh_hoc,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-toan,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hà Giang-vat_li,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-dia_li,9,98.51851851851852
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-gdcd,14,97.5925925925926
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-hoa_hoc,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-lich_su,5,99.25925925925925
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-ngoai_ngu,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-ngu_van,24,95.74074074074073
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-sinh_hoc,2,99.81481481481481
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-toan,1,100.0
+V4 +huong nguyen mau (ban cuoi),Hòa Bình-vat_li,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-dia_li,4,99.44444444444444
+Chi nguyen mau (tach rieng),Hà Giang-gdcd,2,99.81481481481481
+Chi nguyen mau (tach rieng),Hà Giang-hoa_hoc,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-lich_su,12,97.96296296296296
+Chi nguyen mau (tach rieng),Hà Giang-ngoai_ngu,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-ngu_van,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-sinh_hoc,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-toan,1,100.0
+Chi nguyen mau (tach rieng),Hà Giang-vat_li,1,100.0
+Chi nguyen mau (tach rieng),Hòa Bình-dia_li,8,98.70370370370371
+Chi nguyen mau (tach rieng),Hòa Bình-gdcd,14,97.5925925925926
+Chi nguyen mau (tach rieng),Hòa Bình-hoa_hoc,1,100.0
+Chi nguyen mau (tach rieng),Hòa Bình-lich_su,5,99.25925925925925
+Chi nguyen mau (tach rieng),Hòa Bình-ngoai_ngu,2,99.81481481481481
+Chi nguyen mau (tach rieng),Hòa Bình-ngu_van,24,95.74074074074073
+Chi nguyen mau (tach rieng),Hòa Bình-sinh_hoc,2,99.81481481481481
+Chi nguyen mau (tach rieng),Hòa Bình-toan,1,100.0
+Chi nguyen mau (tach rieng),Hòa Bình-vat_li,1,100.0
+PUICL (rut gon),Hà Giang-dia_li,1,100.0
+PUICL (rut gon),Hà Giang-gdcd,1,100.0
+PUICL (rut gon),Hà Giang-hoa_hoc,1,100.0
+PUICL (rut gon),Hà Giang-lich_su,2,99.81481481481481
+PUICL (rut gon),Hà Giang-ngoai_ngu,2,99.81481481481481
+PUICL (rut gon),Hà Giang-ngu_van,1,100.0
+PUICL (rut gon),Hà Giang-sinh_hoc,3,99.62962962962963
+PUICL (rut gon),Hà Giang-toan,1,100.0
+PUICL (rut gon),Hà Giang-vat_li,1,100.0
+PUICL (rut gon),Hòa Bình-dia_li,2,99.81481481481481
+PUICL (rut gon),Hòa Bình-gdcd,2,99.81481481481481
+PUICL (rut gon),Hòa Bình-hoa_hoc,1,100.0
+PUICL (rut gon),Hòa Bình-lich_su,8,98.70370370370371
+PUICL (rut gon),Hòa Bình-ngoai_ngu,3,99.62962962962963
+PUICL (rut gon),Hòa Bình-ngu_van,51,90.74074074074075
+PUICL (rut gon),Hòa Bình-sinh_hoc,1,100.0
+PUICL (rut gon),Hòa Bình-toan,1,100.0
+PUICL (rut gon),Hòa Bình-vat_li,1,100.0

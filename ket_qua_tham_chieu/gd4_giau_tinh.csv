@@ -1,0 +1,17 @@
+model,biet,giau,n_pool,hang_trung_vi,so_trong_top20,auc,cac_hang
+IsolationForest (khong nhan),Hà Giang,Hoà Bình,549,69.0,4,0.8888888888888888,5 10 17 20 69 72 76 135 181
+IsolationForest (khong nhan),Hoà Bình,Hà Giang,549,12.0,6,0.9534979423868313,1 4 7 10 12 20 36 65 116
+Elkan-Noto,Hà Giang,Hoà Bình,549,17.0,7,0.981687242798354,3 5 6 15 17 18 19 25 26
+Elkan-Noto,Hoà Bình,Hà Giang,549,5.0,7,0.9709876543209877,1 2 3 4 5 7 20 41 103
+PU-bagging,Hà Giang,Hoà Bình,549,9.0,8,0.9893004115226337,1 2 5 7 9 14 15 17 27
+PU-bagging,Hoà Bình,Hà Giang,549,5.0,9,0.9973251028806583,1 2 3 4 5 6 8 11 18
+nnPU,Hà Giang,Hoà Bình,549,13.0,8,0.9874485596707819,1 2 4 5 13 14 16 17 34
+nnPU,Hoà Bình,Hà Giang,549,5.0,7,0.9084362139917694,1 2 3 4 5 6 9 68 392
+ScalePU (bai goc),Hà Giang,Hoà Bình,549,16.0,7,0.980246913580247,1 7 9 15 16 17 18 25 33
+ScalePU (bai goc),Hoà Bình,Hà Giang,549,11.0,5,0.8812757201646091,1 2 4 10 11 21 28 78 467
+V4 +huong nguyen mau (ban cuoi),Hà Giang,Hoà Bình,549,6.0,7,0.9890946502057613,1 2 3 4 6 9 19 22 32
+V4 +huong nguyen mau (ban cuoi),Hoà Bình,Hà Giang,549,5.0,8,0.997119341563786,1 2 3 4 5 6 7 9 22
+Chi nguyen mau (tach rieng),Hà Giang,Hoà Bình,549,6.0,7,0.9893004115226338,1 2 3 4 6 9 17 22 33
+Chi nguyen mau (tach rieng),Hoà Bình,Hà Giang,549,5.0,8,0.997119341563786,1 2 3 4 5 6 7 9 22
+PUICL (rut gon),Hà Giang,Hoà Bình,549,405.0,0,0.3314814814814815,195 216 316 355 405 426 447 454 480
+PUICL (rut gon),Hoà Bình,Hà Giang,549,53.0,2,0.9248971193415638,8 11 25 42 53 57 66 73 75
