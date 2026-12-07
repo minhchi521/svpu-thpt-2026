@@ -4,7 +4,7 @@ Mã nguồn, trọng số và điểm thô của toàn bộ thực nghiệm tron
 
 ## Dữ liệu
 - **Điểm thi THPT 2016–2025** (khoảng 725 MB, không để trên GitHub): tải tại
-  [OneDrive PU2026_du_lieu](https://sthuflitedu-my.sharepoint.com/:f:/r/personal/mit26102_ms_huflit_edu_vn/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmit26102%5Fms%5Fhuflit%5Fedu%5Fvn%2FDocuments%2FPU2026%5Fdu%5Flieu&share=cgrczRz1vPXXTIQ2E8wVK9SfEgUC6%5FvO8q3VZ3v%5Fk2YqHwN4UQ)
+  [OneDrive PU2026_du_lieu]([https://sthuflitedu-my.sharepoint.com/:f:/r/personal/mit26102_ms_huflit_edu_vn/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmit26102%5Fms%5Fhuflit%5Fedu%5Fvn%2FDocuments%2FPU2026%5Fdu%5Flieu&share=cgrczRz1vPXXTIQ2E8wVK9SfEgUC6%5FvO8q3VZ3v%5Fk2YqHwN4UQ](https://drive.google.com/drive/folders/126kv8ZJQfJPSlODSlp6p3-viT9J-CFLO?usp=sharing))
   → tệp `du_lieu_diem_thi_2016-2025.zip`.
 - **7 bộ dữ liệu công khai ADBench** (fraud, annthyroid, cardio, mammography, pendigits, satellite, shuttle): có sẵn trong `du_lieu_cong_khai/`. Riêng `13_fraud.npz` (44 MB) được cắt thành `13_fraud.npz.part1`, `.part2`, `.part3` vì GitHub chỉ nhận tệp dưới 25 MB khi tải qua web; `chay_mo_rong.py` tự ghép lại khi chạy.
 
