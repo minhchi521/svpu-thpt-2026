@@ -21,6 +21,18 @@ HERE = pathlib.Path(__file__).resolve().parent; PUCODE = HERE / 'code'; OUT = pa
 src = list((OUT / '_lam_viec' / 'code').rglob('data_prep.py')) if (OUT / '_lam_viec').exists() else []
 if not src or not (OUT / 'processed' / 'dac_trung.csv').exists(): sys.exit(f'Chưa thấy kết quả chay_toan_bo.py trong {OUT}. Chạy chay_toan_bo.py trước.')
 PUB = pathlib.Path(a.cong_khai).resolve() if a.cong_khai else HERE / 'du_lieu_cong_khai'
+# GitHub web chỉ nhận tệp < 25 MB nên 13_fraud.npz được cắt thành 13_fraud.npz.part1, .part2: ghép lại ở đây
+if list(PUB.glob('*.npz.part1')):
+    import shutil
+    try:
+        for p1 in PUB.glob('*.npz.part1'):
+            if not (PUB / p1.name[:-6]).exists(): (PUB / p1.name[:-6]).write_bytes(b''.join(q.read_bytes() for q in sorted(PUB.glob(p1.name[:-1] + '*'))))
+    except OSError:   # thư mục chỉ đọc -> ghép vào thư mục kết quả
+        D = OUT / '_lam_viec' / 'du_lieu_cong_khai'; D.mkdir(parents=True, exist_ok=True)
+        for f in PUB.glob('*.npz'): shutil.copy(f, D / f.name)
+        for p1 in PUB.glob('*.npz.part1'):
+            if not (D / p1.name[:-6]).exists(): (D / p1.name[:-6]).write_bytes(b''.join(q.read_bytes() for q in sorted(PUB.glob(p1.name[:-1] + '*'))))
+        PUB = D
 BENCH = OUT / 'bench'; MR = OUT / 'mo_rong'
 ENV = dict(os.environ, EXAM_SRC=str(src[0].parent), EXAM_DATA_PROCESSED=str(OUT / 'processed'), EXAM_OUTPUTS=str(OUT / 'outputs_pipeline'),
            EXAM_SIM_CACHE=str(BENCH / 'sim_cache.npz'), PU2026_FIG=str(OUT / 'hinh'), PUICL_CKPT=CK, PUB_DATA=str(PUB), PYTHONWARNINGS='ignore')
