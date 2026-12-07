@@ -4,7 +4,7 @@ Mã nguồn, trọng số và điểm thô của toàn bộ thực nghiệm tron
 
 ## Dữ liệu
 - **Điểm thi THPT 2016–2025** (khoảng 725 MB, không để trên GitHub): tải tại
-  [OneDrive PU2026_du_lieu]([https://sthuflitedu-my.sharepoint.com/:f:/r/personal/mit26102_ms_huflit_edu_vn/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmit26102%5Fms%5Fhuflit%5Fedu%5Fvn%2FDocuments%2FPU2026%5Fdu%5Flieu&share=cgrczRz1vPXXTIQ2E8wVK9SfEgUC6%5FvO8q3VZ3v%5Fk2YqHwN4UQ](https://drive.google.com/drive/folders/126kv8ZJQfJPSlODSlp6p3-viT9J-CFLO?usp=sharing))
+  [Google Drive PU2026_du_lieu](https://drive.google.com/drive/folders/126kv8ZJQfJPSlODSlp6p3-viT9J-CFLO?usp=sharing)
   → tệp `du_lieu_diem_thi_2016-2025.zip`.
 - **7 bộ dữ liệu công khai ADBench** (fraud, annthyroid, cardio, mammography, pendigits, satellite, shuttle): có sẵn trong `du_lieu_cong_khai/`. Riêng `13_fraud.npz` (44 MB) được cắt thành `13_fraud.npz.part1`, `.part2`, `.part3` vì GitHub chỉ nhận tệp dưới 25 MB khi tải qua web; `chay_mo_rong.py` tự ghép lại khi chạy.
 
@@ -16,7 +16,7 @@ python xem_nhanh_ket_qua.py
 Tệp này đọc điểm thô trong `ket_qua_tham_chieu/` (điểm từng thế giới, từng k, từng mô hình, dùng để làm mọi bảng trong bài) và in bảng AP, ROC-AUC, Precision@20 của SV-PU và các mô hình so sánh trên 10 bộ dữ liệu.
 
 ## Cách 2: chạy lại toàn bộ trên Kaggle (khoảng 6–8 giờ CPU, không cần GPU)
-1. Bấm **Code → Download ZIP** trên trang GitHub này; tải `du_lieu_diem_thi_2016-2025.zip` từ OneDrive.
+1. Bấm **Code → Download ZIP** trên trang GitHub này; tải `du_lieu_diem_thi_2016-2025.zip` từ Google Drive.
 2. Trên Kaggle: **Datasets → New Dataset**, tải lên cả hai tệp zip, rồi bấm Create.
 3. **Code → New Notebook → File → Import Notebook**, chọn `kaggle_de_tai.ipynb`. Bấm **Add Input** để gắn dataset vừa tạo.
 4. Settings: Internet **On**, Accelerator **None**. Sau đó bấm **Save Version → Save & Run All**.
@@ -46,4 +46,4 @@ Các mô hình không dùng mạng nơ-ron (Isolation Forest, Elkan–Noto, PU-b
 | `kaggle_de_tai.ipynb` | Notebook chạy trên Kaggle |
 
 ---
-**English summary.** Code, checkpoints and raw per-world scores for the SV-PU paper (PU learning with k = 3–10 labels on Vietnamese national exam scores). Quick look in ~10 s: `python xem_nhanh_ket_qua.py`. Full reproduction (~6–8 h CPU): download the exam data from the OneDrive link above, then run `python chay_tat_ca.py --data du_lieu_diem_thi_2016-2025.zip --out ket_qua_chay` followed by `python doi_chieu_ket_qua.py ket_qua_chay` to compare every number with `ket_qua_tham_chieu/`.
+**English summary.** Code, checkpoints and raw per-world scores for the SV-PU paper (PU learning with k = 3–10 labels on Vietnamese national exam scores). Quick look in ~10 s: `python xem_nhanh_ket_qua.py`. Full reproduction (~6–8 h CPU): download the exam data from the Google Drive link above, then run `python chay_tat_ca.py --data du_lieu_diem_thi_2016-2025.zip --out ket_qua_chay` followed by `python doi_chieu_ket_qua.py ket_qua_chay` to compare every number with `ket_qua_tham_chieu/`.
