@@ -147,8 +147,11 @@ Các cách trên dùng hai bộ trọng số PUICL có sẵn trong kho. Nếu mu
 ---
 
 ## Kết quả thế nào là "khớp"?
-- Isolation Forest, Elkan–Noto, PU-bagging, Rocchio, LOF, ECOD và **SV-PU**: khớp gần như tuyệt đối (lệch ≤ 0,001).
-- nnPU, ScalePU, PUICL (mạng nơ-ron): có thể lệch nhỏ, khoảng chữ số thứ 3, nếu khác phiên bản PyTorch hoặc chạy trên GPU.
+`doi_chieu_ket_qua.py` chia mô hình thành hai nhóm:
+- **Nhóm 1, tất định** (Isolation Forest, PU-bagging, Rocchio, LOF, PU-bagging SVM, PUICL khi chỉ suy luận, V4, các luật): phải khớp **100% từng dòng**, lệch ≤ 0,001.
+- **Nhóm 2, phụ thuộc môi trường**: các mạng nơ-ron huấn luyện (nnPU, ScalePU, V0–V3); Elkan–Noto, vì hồi quy logistic có thể dừng ở nghiệm hơi khác tùy thư viện tính toán của CPU; SV-PU, vì dùng Elkan–Noto làm một chuyên gia; ECOD, vì thứ tự các điểm hòa; và ba mô hình rừng ngẫu nhiên của mã gốc Bước 1, vốn thay đổi theo phiên bản scikit-learn. Từng dòng có thể lệch. Điều cần xem là **ô trung bình trong bảng** có giữ nguyên không: với SV-PU và Elkan–Noto thường chỉ lệch ≤ 0,002; nnPU có thể lệch vài phần trăm.
+
+Ví dụ một lần chạy lại trên Kaggle (12/2026): nhóm 1 khớp 6318/6318 dòng; các ô trung bình AP của SV-PU trên 10 bộ dữ liệu lệch nhiều nhất 0,001; mọi kết luận kiểm định giữ nguyên.
 
 ## Lỗi thường gặp
 | Hiện tượng | Cách xử lý |

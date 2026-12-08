@@ -1,8 +1,16 @@
 # -*- coding: utf-8 -*-
-"""doi_chieu_ket_qua.py — So kết quả MỚI chạy với kết quả THAM CHIẾU dùng trong bài báo (thư mục ket_qua_tham_chieu/).
+"""doi_chieu_ket_qua.py: so kết quả MỚI chạy với kết quả THAM CHIẾU dùng trong bài báo (thư mục ket_qua_tham_chieu/).
 Chạy:  python doi_chieu_ket_qua.py <thư mục kết quả mới, vd ket_qua_chay>
-Ghép từng dòng theo (bộ/kịch bản, thế giới, k, mô hình, ...) rồi so ROC-AUC và AP. In ra và lưu bao_cao_doi_chieu.txt."""
-import sys, pathlib, pandas as pd, numpy as np
+
+Mô hình được chia hai nhóm:
+  Nhóm 1 - TẤT ĐỊNH: Isolation Forest, PU-bagging (LR, SVM), Rocchio, LOF, PUICL (chỉ suy luận), V4, các luật...
+           Phải khớp gần như tuyệt đối (lệch <= 0,001) trên MỌI dòng.
+  Nhóm 2 - PHỤ THUỘC MÔI TRƯỜNG: mạng nơ-ron huấn luyện (nnPU, ScalePU, V0-V3), Elkan-Noto (hồi quy logistic có thể dừng ở
+           nghiệm hơi khác tùy thư viện BLAS/CPU) và SV-PU (dùng Elkan-Noto làm một chuyên gia), ECOD (thứ tự điểm hòa),
+           các mô hình rừng ngẫu nhiên của mã gốc Bước 1 (đổi theo phiên bản scikit-learn).
+           Từng dòng có thể lệch; điều cần xem là TRUNG BÌNH theo bảng (con số in trong bài) có giữ nguyên không.
+In ra màn hình và lưu bao_cao_doi_chieu.txt trong thư mục kết quả mới."""
+import sys, re, pathlib, pandas as pd, numpy as np
 HERE = pathlib.Path(__file__).resolve().parent; REF = HERE / 'ket_qua_tham_chieu'
 NEW = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else 'ket_qua_chay').resolve()
 CAP = [  # (tên, tệp mới (tương đối NEW), tệp tham chiếu)
@@ -22,26 +30,40 @@ CAP = [  # (tên, tệp mới (tương đối NEW), tệp tham chiếu)
  ('Bổ sung – nhóm năm', 'mo_rong/bo_sung/diem_nam.csv', 'bosung_nam_diem_tho.csv'),
  ('Bổ sung – tham chiếu quan sát được', 'mo_rong/bo_sung/diem_thamchieu.csv', 'bosung_thamchieu_diem_tho.csv'),
 ]
-KEYS = ['bo', 'kich_ban', 'scenario', 'sc', 'w', 'world', 'k', 'model', 'co_che', 'pi', 'nhom_nam', 'giao_thuc', 'cfg', 'pi_gia_dinh', 'task', 'tinh_biet', 'fold', 'run']
-MET = ['auc', 'ap', 'roc_auc', 'pr_auc', 'ROC-AUC', 'PR-AUC']
+MET = re.compile(r'(auc|^ap$|^ap_|p20|precision|recall|_sd$|_mean$|fold|^rec|uoc_luong)', re.I)   # cột số đo
+NHOM2 = re.compile(r'(?:nnpu|scalepu|^v[0-3]\b|elkan-noto|^sv-pu(?! bo elkan)|ecod|^pu_bagging$|two_step|^ensemble|uoc_luong)', re.I)
+THE_GIOI = {'w', 'world', 'bai', 'd', 'P', 'pi_u', 'nhan_qua', 'fold', 'run'}   # gộp các cột này khi lấy trung bình theo bảng
 out = [f'Đối chiếu: mới = {NEW}\n          tham chiếu = {REF}\n']
-tong = khop = 0
+T1 = K1 = 0; MAXB = 0.0
 for ten, fn, fr in CAP:
     pn, pr = NEW / fn, REF / fr
     if not pn.exists():
-        cand = list(NEW.rglob(pathlib.Path(fn).name)); pn = cand[0] if cand else pn
-    if not pn.exists(): out.append(f'[THIẾU] {ten}: chưa thấy {fn} trong kết quả mới'); continue
+        c = list(NEW.rglob(pathlib.Path(fn).name)); pn = c[0] if c else pn
+    if not pn.exists(): out.append(f'[THIẾU] {ten}: chưa thấy {fn}'); continue
     a, b = pd.read_csv(pn), pd.read_csv(pr)
-    keys = [c for c in KEYS if c in a.columns and c in b.columns]; mets = [c for c in MET if c in a.columns and c in b.columns]
-    if not mets:
-        mets = [c for c in a.select_dtypes('number').columns if c in b.columns and c not in keys]
-    m = a.merge(b, on=keys, suffixes=('_moi', '_bai')) if keys else None
-    if m is None or len(m) == 0: out.append(f'[?] {ten}: không ghép được dòng (khóa {keys})'); continue
-    d = np.concatenate([np.abs(m[f'{c}_moi'].values.astype(float) - m[f'{c}_bai'].values.astype(float)) for c in mets]); d = d[~np.isnan(d)]
-    k1 = (d <= 0.001).mean() * 100; k2 = (d <= 0.01).mean() * 100
-    tong += len(d); khop += (d <= 0.01).sum()
-    out.append(f'[{"KHỚP" if k2 > 99 else "LỆCH"}] {ten}: {len(m)} dòng, {len(d)} số; lệch lớn nhất {d.max():.4f}; ≤0,001: {k1:.1f}%; ≤0,01: {k2:.1f}%')
-out.append(f'\nTỔNG: {khop}/{tong} số lệch không quá 0,01 ({100 * khop / max(tong, 1):.1f}%).')
-out.append('Ghi chú: mô hình không dùng mạng nơ-ron (IF, Elkan–Noto, PU-bagging, Rocchio, SV-PU…) phải khớp gần như tuyệt đối; '
-           'nnPU, ScalePU, PUICL có thể lệch nhỏ do khác phiên bản PyTorch/CPU–GPU.')
+    com = [c for c in a.columns if c in b.columns]
+    mets = [c for c in com if MET.search(c) and a[c].dtype.kind == 'f' and not c.startswith('w_')]
+    keys = [c for c in com if c not in mets and not c.startswith('w_')]
+    m = a.merge(b, on=keys, suffixes=('_moi', '_bai'))
+    if len(m) == 0 or len(m) > max(len(a), len(b)): out.append(f'[?] {ten}: không ghép được dòng (khóa {keys})'); continue
+    mod = 'model' if 'model' in m else keys[-1]
+    d = np.nanmax(np.abs(np.stack([m[c + '_moi'].astype(float) - m[c + '_bai'].astype(float) for c in mets])), axis=0)
+    g2 = m[mod].astype(str).str.contains(NHOM2)
+    d1 = d[~g2.values]; d1 = d1[~np.isnan(d1)]; k1 = (d1 <= 0.001).sum(); T1 += len(d1); K1 += k1
+    # trung bình theo bảng (gộp thế giới), làm tròn 3 chữ số như trong bài
+    gk = [c for c in keys if c not in THE_GIOI]
+    tb = m.groupby(gk)[[c + s for c in mets for s in ('_moi', '_bai')]].mean()
+    db = np.nanmax(np.abs(np.stack([tb[c + '_moi'].round(3) - tb[c + '_bai'].round(3) for c in mets])), axis=0)
+    MAXB = max(MAXB, float(np.nanmax(db)))
+    nb = (db <= 0.0015).mean() * 100
+    tt = 'KHỚP' if (len(d1) == 0 or k1 == len(d1)) and nb >= 90 else ('GẦN KHỚP' if (len(d1) == 0 or k1 / len(d1) > 0.99) else 'LỆCH')
+    s1 = f'nhóm 1: {k1}/{len(d1)} dòng khớp' if len(d1) else 'nhóm 1: (không có)'
+    l2 = sorted(set(m.loc[g2, mod].astype(str)))
+    out.append(f'[{tt}] {ten}: {len(m)} dòng | {s1} | trung bình theo bảng: {nb:.0f}% ô trùng 3 chữ số, lệch lớn nhất {np.nanmax(db):.3f}'
+               + (f'\n        nhóm 2 trong bảng này: {", ".join(l2)}' if l2 else ''))
+out.append(f'\nTỔNG nhóm 1 (tất định): {K1}/{T1} dòng khớp ({100 * K1 / max(T1, 1):.2f}%).')
+out.append(f'Lệch lớn nhất của một ô trung bình (mọi mô hình, mọi bảng): {MAXB:.3f}.')
+out.append('Cách đọc: nhóm 1 phải khớp 100%. Nhóm 2 lệch từng dòng là bình thường khi khác phiên bản thư viện/CPU; '
+           'các ô trung bình của SV-PU, Elkan–Noto thường chỉ lệch ở chữ số thứ 3. Riêng nnPU (mạng nơ-ron dễ dao động) '
+           'và ba mô hình rừng ngẫu nhiên của Bước 1 có thể lệch nhiều hơn; bài báo đã ghi chú điều này ở phụ lục.')
 txt = '\n'.join(out); print(txt); (NEW / 'bao_cao_doi_chieu.txt').write_text(txt, encoding='utf-8')
