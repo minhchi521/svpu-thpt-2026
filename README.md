@@ -9,7 +9,7 @@ Kho này chứa toàn bộ mã nguồn, trọng số mô hình và điểm thô 
 | [1](#cach-1) | Xem bảng kết quả của bài báo | Không | Python | khoảng 1 phút |
 | [2](#cach-2) | Chạy lại toàn bộ, không cần máy mạnh | Có | Không (chạy trên web Kaggle) | 6–8 giờ |
 | [3](#cach-3) | Chạy lại toàn bộ trên máy của mình | Có | Python | 6–8 giờ |
-| [4](#cach-4) | Huấn luyện lại cả hai bộ trọng số PUICL | Có | Python + GPU | thêm 1,5 giờ (GPU) đến 4-5  (CPU) |
+| [4](#cach-4) | Huấn luyện lại cả hai bộ trọng số PUICL | Có | Python + GPU | thêm 1,5 giờ (GPU) đến 4-5 ngày (CPU) |
 
 ---
 
