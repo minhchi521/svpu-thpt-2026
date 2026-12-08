@@ -9,7 +9,7 @@ Kho này chứa toàn bộ mã nguồn, trọng số mô hình và điểm thô 
 | [1](#cach-1) | Xem bảng kết quả của bài báo | Không | Python | khoảng 1 phút |
 | [2](#cach-2) | Chạy lại toàn bộ, không cần máy mạnh | Có | Không (chạy trên web Kaggle) | 6–8 giờ |
 | [3](#cach-3) | Chạy lại toàn bộ trên máy của mình | Có | Python | 6–8 giờ |
-| [4](#cach-4) | Huấn luyện lại cả hai bộ trọng số PUICL | Có | Python + GPU | thêm 1,5 giờ (GPU) đến 4-5 ngày (CPU) |
+| [4](#cach-4) | Huấn luyện lại cả hai bộ trọng số PUICL | Có | Python + GPU | thêm 1,5 giờ (GPU) đến vài ngày (CPU) |
 
 ---
 
@@ -162,6 +162,27 @@ Ví dụ một lần chạy lại trên Kaggle (12/2026): nhóm 1 khớp 6318/63
 | Kaggle không thấy dataset khi Add Input | Mở trang dataset và bấm **New Notebook** ngay tại đó (Bước 3.1). |
 | Google Drive không cho tải | Đăng nhập Google rồi thử lại, hoặc chọn **Vẫn tải xuống** khi có cảnh báo virus. |
 
+## Siêu tham số các mô hình
+Giống Bảng "Siêu tham số các mô hình" trong bài báo. Mọi mô hình dùng cùng ma trận đặc trưng đã chuẩn hóa (dữ liệu THPT: 17 đặc trưng; ADBench: chuẩn hóa z theo từng cột). Hạt giống ngẫu nhiên đặt theo từng thế giới.
+
+| Mô hình | Siêu tham số | Vị trí trong code |
+|---|---|---|
+| Isolation Forest | 300 cây (`n_estimators=300`), các mặc định khác của scikit-learn, không dùng nhãn | `code/pu_models2026.py` |
+| Elkan–Noto | hồi quy logistic, `class_weight='balanced'`, tối đa 2.000 vòng lặp; điểm = g(x) | `code/pu_models2026.py` |
+| PU-bagging | T = 50 vòng; mỗi vòng lấy K = max(k, 10) mẫu không nhãn làm âm tạm thời; hồi quy logistic cân bằng, tối đa 1.000 vòng lặp; điểm = trung bình trên các vòng mà mẫu không bị rút | `code/pu_models2026.py` |
+| **PU-bagging (SVM)** | như PU-bagging (T = 50, K = max(k, 10)) nhưng bộ phân loại là SVM nhân RBF: `gamma='scale'` (γ = 1/(d·Var(X))), C = 1, `class_weight='balanced'` | `code/bench_bo_sung.py`, hàm `pu_bag_svm` |
+| **LOF** | `n_neighbors=20`, khoảng cách Euclid, các mặc định khác của scikit-learn; khớp trên mọi đơn vị của thế giới, không dùng nhãn; điểm = −`negative_outlier_factor_` | `code/bench_bo_sung.py`, hàm `lof` |
+| **ECOD** | không có siêu tham số; hạng thực nghiệm theo từng đặc trưng (điểm hòa xếp theo thứ tự xuất hiện); điểm = giá trị lớn nhất trong ba tổng −log xác suất đuôi trái, đuôi phải và đuôi chọn theo độ lệch | `code/bench_bo_sung.py`, hàm `ecod` |
+| Rocchio | không tham số: s(x) = vᵀx (v là hướng nguyên mẫu); Rocchio-AW thêm trọng số w = 1 − r⁴ theo hạng Isolation Forest | `code/scalepu_plus.py` (`chi_nguyen_mau`), `code/bench_bo_sung.py` (`rocchio_w1`) |
+| nnPU, ScalePU | MLP 17→64→32→1 (ReLU); π = 0,05; 100 epoch; Adam, tốc độ học 10⁻³; weight decay 10⁻³ chỉ trên lớp phân loại; lô không nhãn 256; ScalePU: λ = 0,5, γ = 0,1, β = 1, m = σ = 1 | `code/pu_models2026.py` |
+| nnPU, ScalePU (tinh chỉnh) | lưới tốc độ học {10⁻³, 3×10⁻⁴} × weight decay {10⁻⁴, 10⁻³, 10⁻²} trên thế giới phát triển (hạt giống 1212), chọn theo AP; bản trong bài: tốc độ học 3×10⁻⁴, weight decay 10⁻² cho cả hai | `code/bench_bo_sung.py` (MODE=tune) |
+| V1–V4 | V1: như ScalePU, đầu vào \|x\|, 30 epoch, w = 1 − r⁴; V2: bộ chấm tuyến tính 18 tham số, 30 epoch, tốc độ học 10⁻², weight decay 10⁻³; V3: V2 với weight decay 0,1; V4: V2 khởi tạo bằng hướng nguyên mẫu, phạt λ‖w − v‖², λ = 1 | `code/scalepu_plus.py` |
+| PUICL (rút gọn) | 6 khối, e = 128, 8 đầu, FFN 256; 20.000 bước, lô 24; 1.226.882 tham số | `code/puicl.py`, `trong_so/` |
+| PUICL (chính thức) | checkpoint của tác giả (124.999 bước), dùng nguyên, chỉ suy luận; điểm = 1 − P(ngoại lai) | `ben_ngoai/puicl_chinh_thuc/` |
+| **SV-PU** | 4 chuyên gia {Rocchio-AW, PU-bagging, Elkan–Noto, Isolation Forest}; giấu lần lượt từng nhãn dương, r = hạng phân vị của nó trong tập không nhãn; chất lượng q = tỷ lệ r ≥ 0,95 + 10⁻³·trung bình r; trọng số softmax(q/τ), τ = 0,1; điểm cuối = tổng có trọng số của hạng đã chuẩn hóa | `code/sv_pu.py` |
+
+Lưu ý: bước tinh chỉnh nnPU/ScalePU dùng mạng nơ-ron nên khi chạy lại ở máy khác có thể chọn cấu hình khác. Ví dụ, lần chạy lại trên Kaggle (12/2026) chọn weight decay 10⁻⁴ cho nnPU. Kết luận "nnPU, ScalePU vẫn kém xa PU-bagging" không đổi.
+
 ## Cấu trúc thư mục
 | Thư mục / tệp | Nội dung |
 |---|---|
@@ -183,4 +204,5 @@ Ví dụ một lần chạy lại trên Kaggle (12/2026): nhóm 1 khớp 6318/63
 1. **Quick look (~1 min, no exam data needed):** download this repository (`Code → Download ZIP`), unzip, then run `pip install numpy pandas scipy` and `python xem_nhanh_ket_qua.py`.
 2. **Full re-run on Kaggle (~6–8 h, CPU):** download the exam data `du_lieu_diem_thi_2016-2025.zip` from the [Google Drive folder](https://drive.google.com/drive/folders/126kv8ZJQfJPSlODSlp6p3-viT9J-CFLO?usp=sharing). Upload it and the repository ZIP as a Kaggle dataset, open a new notebook from that dataset, import `kaggle_de_tai.ipynb`, set Internet **On** and Accelerator **None**, then click **Save Version → Save & Run All**. Download `ket_qua_de_tai.zip` from the Output tab; `bao_cao_doi_chieu.txt` marks every part as KHỚP (match) or LỆCH (mismatch).
 3. **Full re-run locally:** `pip install numpy pandas scikit-learn scipy torch matplotlib pulearn shap`, then `python chay_tat_ca.py --data du_lieu_diem_thi_2016-2025.zip --out ket_qua_chay` and `python doi_chieu_ket_qua.py ket_qua_chay`.
-4. **Retrain PUICL:** add `--huan-luyen-puicl` (or set `HUAN_LUYEN_PUICL = True` with a GPU on Kaggle) to retrain the 20k-step checkpoint. For the official 125k-step checkpoint, train with the authors' code at <https://github.com/qinglong-tian/puicl> and replace `ben_ngoai/puicl_chinh_thuc/checkpoints/latest.pt`.
+4. **Hyperparameters** of every model (incl. LOF, ECOD, PU-bagging with SVM, SV-PU) are listed in the section "Siêu tham số các mô hình" above, with the file where each is set.
+5. **Retrain PUICL:** add `--huan-luyen-puicl` (or set `HUAN_LUYEN_PUICL = True` with a GPU on Kaggle) to retrain the 20k-step checkpoint. For the official 125k-step checkpoint, train with the authors' code at <https://github.com/qinglong-tian/puicl> and replace `ben_ngoai/puicl_chinh_thuc/checkpoints/latest.pt`.
