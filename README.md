@@ -179,7 +179,7 @@ Giống Bảng "Siêu tham số các mô hình" trong bài báo. Mọi mô hình
 | V1–V4 | V1: như ScalePU, đầu vào \|x\|, 30 epoch, w = 1 − r⁴; V2: bộ chấm tuyến tính 18 tham số, 30 epoch, tốc độ học 10⁻², weight decay 10⁻³; V3: V2 với weight decay 0,1; V4: V2 khởi tạo bằng hướng nguyên mẫu, phạt λ‖w − v‖², λ = 1 | `code/scalepu_plus.py` |
 | PUICL (rút gọn) | 6 khối, e = 128, 8 đầu, FFN 256; 20.000 bước, lô 24; 1.226.882 tham số | `code/puicl.py`, `trong_so/` |
 | PUICL (chính thức) | checkpoint của tác giả (124.999 bước), dùng nguyên, chỉ suy luận; điểm = 1 − P(ngoại lai) | `ben_ngoai/puicl_chinh_thuc/` |
-| **SV-PU** | 4 chuyên gia {Rocchio-AW, PU-bagging, Elkan–Noto, Isolation Forest}; giấu lần lượt từng nhãn dương, r = hạng phân vị của nó trong tập không nhãn; chất lượng q = tỷ lệ r ≥ 0,95 + 10⁻³·trung bình r; trọng số softmax(q/τ), τ = 0,1; điểm cuối = tổng có trọng số của hạng đã chuẩn hóa | `code/sv_pu.py` |
+| **SV-PU** |  {Rocchio-AW, PU-bagging, Elkan–Noto, Isolation Forest}; giấu lần lượt từng nhãn dương, r = hạng phân vị của nó trong tập không nhãn; chất lượng q = tỷ lệ r ≥ 0,95 + 10⁻³·trung bình r; trọng số softmax(q/τ), τ = 0,1; điểm cuối = tổng có trọng số của hạng đã chuẩn hóa | `code/sv_pu.py` |
 
 Lưu ý: bước tinh chỉnh nnPU/ScalePU dùng mạng nơ-ron nên khi chạy lại ở máy khác có thể chọn cấu hình khác. Ví dụ, lần chạy lại trên Kaggle (12/2026) chọn weight decay 10⁻⁴ cho nnPU. Kết luận "nnPU, ScalePU vẫn kém xa PU-bagging" không đổi.
 
